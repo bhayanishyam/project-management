@@ -4,7 +4,8 @@ import cors from "cors"
 import { connectDB } from "./src/db/index.js"
 import healthCheckRoute from "./src/routes/healthcheck.routes.js"
 import authRoute from "./src/routes/auth.routes.js"
-import cookieParser  from "cookie-parser"
+import cookieParser from "cookie-parser"
+import projectRoute from "./src/routes/project.routes.js"
 
 dotenv.config({
     path: "./.env"
@@ -42,4 +43,5 @@ connectDB()
 
 app.use("/api/v1", healthCheckRoute)
 app.use("/api/v1/auth", authRoute)
+app.use("/api/v1/project", projectRoute)
 

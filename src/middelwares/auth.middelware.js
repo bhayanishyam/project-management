@@ -15,7 +15,7 @@ export const authValidation = asyncHandler(async (req, res, next) => {
     const userData = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET)
 
     // console.log(((new Date().getTime() + 1) / 1000).toFixed() > userData.exp)
-    if (((new Date().getTime() + 1) / 1000).toFixed() < userData.exp) {
+    if (((new Date().getTime() + 1) / 1000).toFixed() > userData.exp) {
         throw new ApiError(401, "AccessToken is expired")
     }
 

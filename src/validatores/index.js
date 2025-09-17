@@ -23,7 +23,6 @@ const registerUserValidation = () => {
 
 }
 
-
 const loginUserValidation = () => {
     return [body("email")
         .trim()
@@ -78,4 +77,27 @@ const changePasswordValidation = () => {
 
 }
 
-export { registerUserValidation, loginUserValidation, forgetPasswordValidation, resetPasswordValidation, changePasswordValidation }
+
+// project validation
+
+const createProjectValidation = () => {
+    return [body("title")
+        .trim()
+        .notEmpty()
+        .withMessage("Title is required"),
+    body("description")
+        .trim()
+        .notEmpty()
+        .withMessage("Description is required"),
+    ]
+
+}
+
+export {
+    registerUserValidation,
+    loginUserValidation,
+    forgetPasswordValidation,
+    resetPasswordValidation,
+    changePasswordValidation,
+    createProjectValidation
+}
