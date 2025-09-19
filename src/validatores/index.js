@@ -93,11 +93,28 @@ const createProjectValidation = () => {
 
 }
 
+
+// Task validation
+
+const createTaskValidation = () => {
+    return [
+        body("title")
+            .trim()
+            .notEmpty()
+            .withMessage("Title is required"),
+        body("description")
+            .trim()
+            .notEmpty()
+            .withMessage("Description is required"),
+    ]
+}
+
 export {
     registerUserValidation,
     loginUserValidation,
     forgetPasswordValidation,
     resetPasswordValidation,
     changePasswordValidation,
-    createProjectValidation
+    createProjectValidation,
+    createTaskValidation
 }

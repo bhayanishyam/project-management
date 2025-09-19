@@ -1,8 +1,8 @@
 import { Router } from "express"
 import { addMembers, createProject, deleteMemberRole, deleteProject, getAllProjects, getProject, getProjectMembers, updateMemberRole, updateProject } from "../controllers/project.controller.js"
-import { authValidation } from "../middelwares/auth.middelware.js"
+import { authValidation } from "../middlewares/auth.middleware.js"
 import { createProjectValidation } from "../validatores/index.js"
-import { validate } from "../middelwares/validatore.middelware.js"
+import { validate } from "../middlewares/validatore.middleware.js"
 
 
 const routes = Router()

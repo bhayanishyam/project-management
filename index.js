@@ -6,6 +6,7 @@ import healthCheckRoute from "./src/routes/healthcheck.routes.js"
 import authRoute from "./src/routes/auth.routes.js"
 import cookieParser from "cookie-parser"
 import projectRoute from "./src/routes/project.routes.js"
+import taskRoute from "./src/routes/task.routes.js"
 
 dotenv.config({
     path: "./.env"
@@ -44,4 +45,4 @@ connectDB()
 app.use("/api/v1", healthCheckRoute)
 app.use("/api/v1/auth", authRoute)
 app.use("/api/v1/project", projectRoute)
-
+app.use("/api/v1/tasks", taskRoute)

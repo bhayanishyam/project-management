@@ -7,7 +7,7 @@ export const authValidation = asyncHandler(async (req, res, next) => {
 
 
     const token = req.header("Authorization").split(" ")[1]
-    console.log(token)
+    // console.log(token)
     if (!token) {
         throw new ApiError(401, "Access Token is missing")
     }

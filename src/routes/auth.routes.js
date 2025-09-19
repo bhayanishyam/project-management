@@ -1,8 +1,8 @@
 import { Router } from "express"
 import { changePassword, forgetPasswordRequest, getCurrentUserData, login, logoutUser, refreshAccessToken, registerUser, resendVerificationEmail, resetPassword, verifyEmail } from "../controllers/auth.controller.js"
-import { validate } from "../middelwares/validatore.middelware.js"
+import { validate } from "../middlewares/validatore.middleware.js"
 import { changePasswordValidation, forgetPasswordValidation, loginUserValidation, registerUserValidation, resetPasswordValidation } from "../validatores/index.js"
-import { authValidation } from "../middelwares/auth.middelware.js"
+import { authValidation } from "../middlewares/auth.middleware.js"
 
 const router = Router()
 

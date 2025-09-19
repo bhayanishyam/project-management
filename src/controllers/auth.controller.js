@@ -15,7 +15,7 @@ const generateAccessAndRefreshToken = async (userId) => {
         const refreshToken = await user.generateRefreshToken()
 
         user.refreshToken = refreshToken;
-        console.log(accessToken, refreshToken)
+        // console.log(accessToken, refreshToken)
         user.save({ validateBeforeSave: false })
 
         return { accessToken, refreshToken }
@@ -49,7 +49,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
     // Generate Temp Token
     const { unHashToken, hashToken, tokenExpiry } = user.generateTempToken()
-    console.log(unHashToken, hashToken, tokenExpiry)
+    // console.log(unHashToken, hashToken, tokenExpiry)
 
     user.emailVerificationToken = hashToken
     user.emailVerificationExpiry = tokenExpiry
@@ -162,7 +162,7 @@ const logoutUser = asyncHandler(async (req, res) => {
 // Route : GET /api/v1/user/auth/current-user
 // get the current user data
 const getCurrentUserData = asyncHandler(async (req, res) => {
-    console.log(req.user)
+    // console.log(req.user)
     return res.status(200).json(new ApiResponse(200, "Successfully Fetch the current user data", req.user))
 })
 
@@ -170,7 +170,7 @@ const getCurrentUserData = asyncHandler(async (req, res) => {
 // Resend email verification
 const resendVerificationEmail = asyncHandler(async (req, res) => {
 
-    console.log("user Id ", req.user._id)
+    // console.log("user Id ", req.user._id)
     const user = await User.findById(req.user._id)
 
     if (!user) {
